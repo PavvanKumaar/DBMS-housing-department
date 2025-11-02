@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<section>
+  <h2>Login</h2>
+  <form method="post" action="{{ url_for('login') }}">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <select name="role">
+      <option value="applicant">Applicant</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button type="submit">Login</button>
+  </form>
+  <p>New? <a href="{{ url_for('signup') }}">Sign up</a></p>
+</section>
+{% endblock %}

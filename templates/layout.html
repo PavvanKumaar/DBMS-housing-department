@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Housing Dept</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Housing Department</h1>
+      <!-- updated navigation -->
+      <nav style="text-align:center; margin:8px 0;">
+        <a href="{{ url_for('index') }}" style="margin-right:12px;">Home</a>
+        {% if session.get('role') == 'admin' %}
+          <a href="{{ url_for('assign') }}" style="margin-right:12px;">Assign Residents</a>
+          <a href="{{ url_for('create_admin') }}" style="margin-right:12px;">Create Admin</a>
+        {% endif %}
+        {% if session.get('username') %}
+          <span style="margin-right:12px;">Signed in as {{ session.get('username') }} ({{ session.get('role') }})</span>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" style="margin-right:12px;">Login</a>
+          <a href="{{ url_for('signup') }}">Sign up</a>
+        {% endif %}
+      </nav>
+    </header>
+    {% block content %}{% endblock %}
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

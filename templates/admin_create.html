@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<section>
+  <h2>Create Admin Account</h2>
+  <form method="post" action="{{ url_for('create_admin') }}">
+    <input name="username" placeholder="New admin username" required>
+    <input name="password" type="password" placeholder="New admin password" required>
+    <button type="submit">Create Admin</button>
+  </form>
+  <p>Only logged-in admins can create admin accounts.</p>
+</section>
+{% endblock %}

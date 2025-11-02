@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+{% block content %}
+  <!-- Add Applicant section -->
+  <section>
+    <h2>Add Applicant</h2>
+    <form id="applicantForm">
+      <input name="name" id="app_name" placeholder="Name" required>
+      <select id="app_gender" name="gender" required>
+        <option value="">Gender</option>
+        <option value="M">M</option>
+        <option value="F">F</option>
+      </select>
+      <input name="telephone" id="app_telephone" placeholder="Telephone (10 digits)" required>
+      <input name="dob" id="app_dob" type="date" required>
+      <input name="p_telephone" id="app_ptelephone" placeholder="Parent Tel (optional)">
+      <input name="pname" id="app_pname" placeholder="Parent name">
+      <input name="house_no" id="app_house_no" placeholder="House no">
+      <input name="street" id="app_street" placeholder="Street">
+      <input name="place" id="app_place" placeholder="Place">
+      <input name="state" id="app_state" placeholder="State">
+      <input name="zip_code" id="app_zip" placeholder="Zip code">
+      <input name="dept" id="app_dept" placeholder="Dept">
+      <select id="app_mstatus" name="m_status">
+        <option value="">Marital</option>
+        <option value="yes">yes</option>
+        <option value="no">no</option>
+      </select>
+      <input name="coll_name" id="app_coll" placeholder="College name">
+      <!-- Applicant preferences -->
+      <input id="app_id" placeholder="Applicant ID" required>
+      <input id="app_vill_pref1" type="number" placeholder="Village Pref 1" required>
+      <input id="app_apt_pref1" type="number" placeholder="Apt Pref 1" required>
+      <input id="app_vill_pref2" type="number" placeholder="Village Pref 2 (optional)">
+      <input id="app_apt_pref2" type="number" placeholder="Apt Pref 2 (optional)">
+      <input id="app_vill_pref3" type="number" placeholder="Village Pref 3 (optional)">
+      <input id="app_apt_pref3" type="number" placeholder="Apt Pref 3 (optional)">
+      <button type="submit">Add Applicant</button>
+      <p id="applicant_msg" class="response"></p>
+    </form>
+  </section>
+
+  <!-- Assign Resident section removed from the main page to enforce separate workflow.
+       Use the Assign Residents tab/link to assign applicants. -->
+  <section>
+    <h2>Assign Residents</h2>
+    <p>Assignments are handled on the separate <a href="{{ url_for('assign') }}">Assign Residents</a> page.</p>
+  </section>
+
+  <!-- Add Maintenance Request section -->
+  <section>
+    <h2>Add Maintenance Request</h2>
+    <form id="maintForm">
+      <input id="req_id" placeholder="Request ID" required>
+      <input id="date_fix" type="date" placeholder="Fix date (optional)">
+      <input id="sub_date" type="date" required>
+      <input id="prob_desc" placeholder="Problem description">
+      <select id="has_res_id">
+        <option value="">Select Resident</option>
+      </select>
+      <select id="for_apt_id">
+        <option value="">Affect Apartment (optional)</option>
+      </select>
+      <button type="submit">Add Maintenance</button>
+      <p id="maint_msg" class="response"></p>
+    </form>
+  </section>
+
+  <!-- Display: Applicants Available -->
+  <section>
+    <h2>Applicants Available</h2>
+    <table id="applicantsTable">
+      <thead>
+        <tr>
+          <th>Applicant ID</th><th>Name</th><th>Telephone</th><th>Vill Pref 1</th><th>Apt Pref 1</th><th>Vill Pref 2</th><th>Apt Pref 2</th><th>Vill Pref 3</th><th>Apt Pref 3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Populated via JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Display: Existing Residents -->
+  <section>
+    <h2>Existing Residents</h2>
+    <table id="residentsTable">
+      <thead>
+        <tr>
+          <th>Resident ID</th><th>Name</th><th>Telephone</th><th>Assigned Apartment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Populated via JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Display: Available Categories -->
+  <section>
+    <h2>Available Categories</h2>
+    <table id="categoriesTable">
+      <thead>
+        <tr>
+          <th>Category No</th><th>AC Status</th><th>No. Beds</th><th>Furnished</th><th>Dishwasher</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Populated via JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Display: Free Apartments -->
+  <section>
+    <h2>Free Apartments</h2>
+    <table id="freeAptsTable">
+      <thead>
+        <tr>
+          <th>Apt ID</th><th>Apt No</th><th>Village No</th><th>Category No</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Populated via JS -->
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

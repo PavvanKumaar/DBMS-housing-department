@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section>
+    <h2>Assign Resident</h2>
+    <form id="assignForm">
+      <select id="assign_app_id" required>
+        <option value="">Select Applicant</option>
+      </select>
+      <button type="submit">Assign to Apartment</button>
+      <p id="assign_msg" class="response"></p>
+    </form>
+
+    <!-- Optional: show currently available free apartments for convenience -->
+    <h3 style="margin-top:16px;">Free Apartments</h3>
+    <table id="freeAptsTable">
+      <thead>
+        <tr>
+          <th>Apt ID</th><th>Apt No</th><th>Village No</th><th>Category No</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Populated via JS (same updateRecords) -->
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
